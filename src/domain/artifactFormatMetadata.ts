@@ -5,6 +5,12 @@ import {
   androidSuperPartitionMetadataSchema,
 } from "./formatMetadata/androidSuperImageMetadata.js";
 import {
+  gameBoyRomEntryMetadataSchema,
+  gameBoyRomMetadataSchema,
+  gbaRomEntryMetadataSchema,
+  gbaRomMetadataSchema,
+} from "./formatMetadata/handheldRomMetadata.js";
+import {
   macosPkgEntryMetadataSchema,
   macosPkgMetadataSchema,
 } from "./formatMetadata/macosPkgMetadata.js";
@@ -179,6 +185,10 @@ export const artifactFormatMetadataSchema = z.discriminatedUnion("kind", [
   ndsEntryMetadataSchema,
   megaDriveRomMetadataSchema,
   megaDriveRomEntryMetadataSchema,
+  gameBoyRomMetadataSchema,
+  gameBoyRomEntryMetadataSchema,
+  gbaRomMetadataSchema,
+  gbaRomEntryMetadataSchema,
   n64RomMetadataSchema,
   n64RomEntryMetadataSchema,
 ]);
@@ -587,6 +597,22 @@ const declarationsByKind: {
                     flags: overlay.flags,
                   },
           },
+  },
+  "game-boy-rom": {
+    notCompared:
+      "Its header and checksum facts come from the ROM's own bytes, which content comparison covers.",
+  },
+  "game-boy-rom-entry": {
+    notCompared:
+      "Its role is in its path; content comparison covers its bytes.",
+  },
+  "gba-rom": {
+    notCompared:
+      "Its header and checksum facts come from the ROM's own bytes, which content comparison covers.",
+  },
+  "gba-rom-entry": {
+    notCompared:
+      "Its role is in its path; content comparison covers its bytes.",
   },
   "mega-drive-rom": {
     notCompared:
