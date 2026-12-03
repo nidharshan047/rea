@@ -57,6 +57,10 @@ export interface FitStructure {
   readonly metadata: FitMetadata;
   readonly images: FitImageDeclaration[];
   readonly limitations: string[];
+  /** The first byte after the devicetree and every external image range. */
+  readonly extent: number;
+  /** Whether any image stores its data outside the devicetree. */
+  readonly externalData: boolean;
 }
 
 interface FitLayout {
@@ -628,6 +632,13 @@ export const readFitStructure = (
   );
   assertImageDataLinks(images, fdt);
   assertDisjoint(images, totalsize);
+  const external = images.filter(
+    (image) => image.metadata.data_source !== "embedded",
+  );
+  const extent = external.reduce(
+    (end, image) => Math.max(end, image.start + image.size),
+    totalsize,
+  );
   const declared = images.reduce((sum, image) => sum + image.size, 0);
   const budget = artifactExpansionBudgetBytes(fileSize);
   if (declared > budget)
@@ -644,6 +655,8 @@ export const readFitStructure = (
   return {
     images,
     limitations: facts.limitations,
+    extent,
+    externalData: external.length > 0,
     metadata: {
       kind: "fit",
       fdt_version: tree.header.version,
