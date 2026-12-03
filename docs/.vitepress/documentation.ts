@@ -35,6 +35,11 @@ export const documentationSections = [
         source: "getting-started/mcp-prompts.md",
         route: "/mcp-prompts",
       },
+      {
+        text: "A temporary MCP session",
+        source: "getting-started/temporary-mcp-session.md",
+        route: "/temporary-mcp-session",
+      },
     ],
   },
   {
