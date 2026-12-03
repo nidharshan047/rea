@@ -5,6 +5,10 @@ import {
   androidSuperPartitionMetadataSchema,
 } from "./formatMetadata/androidSuperImageMetadata.js";
 import {
+  psxExeEntryMetadataSchema,
+  psxExeMetadataSchema,
+} from "./formatMetadata/psxExeMetadata.js";
+import {
   macosPkgEntryMetadataSchema,
   macosPkgMetadataSchema,
 } from "./formatMetadata/macosPkgMetadata.js";
@@ -181,6 +185,8 @@ export const artifactFormatMetadataSchema = z.discriminatedUnion("kind", [
   megaDriveRomEntryMetadataSchema,
   n64RomMetadataSchema,
   n64RomEntryMetadataSchema,
+  psxExeMetadataSchema,
+  psxExeEntryMetadataSchema,
 ]);
 export type ArtifactFormatMetadata = z.infer<
   typeof artifactFormatMetadataSchema
@@ -560,6 +566,14 @@ const declarationsByKind: {
   "n64-rom-entry": {
     notCompared:
       "role repeats the member path. source_order and decoded name the dump order; the served bytes are compared by content.",
+  },
+  "psx-exe": {
+    notCompared:
+      "Its header facts come from the executable's own bytes, which content comparison covers.",
+  },
+  "psx-exe-entry": {
+    notCompared:
+      "role repeats the member path and load_address is in the header bytes; content comparison covers its bytes.",
   },
   /**
    * CPU load and entry addresses and overlay RAM and initialization facts.

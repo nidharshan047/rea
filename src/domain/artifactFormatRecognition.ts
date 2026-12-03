@@ -17,6 +17,7 @@ import { hasGodotPckHeader } from "./godotPckFormat.js";
 import { nesContainerFormat, parseInesLayout } from "./inesContainer.js";
 import { type MegaDriveLayout, recognizeMegaDriveRom } from "./megaDriveRom.js";
 import { n64RomRecognition } from "./n64Rom.js";
+import { psxExeRecognition } from "./psxExe.js";
 import { hasNdsHeader } from "./ndsRom.js";
 import {
   hasIso9660Signature,
@@ -77,6 +78,7 @@ export type RecognizedArtifactFormat = Extract<
   | "nds"
   | "mega-drive-rom"
   | "n64-rom"
+  | "psx-exe"
   | "zip"
   | "godot-pck"
   | "unityfs"
@@ -250,6 +252,7 @@ export const ARTIFACT_FORMAT_RECOGNIZERS: readonly ArtifactFormatRecognizer[] =
         : { state: "refused", format: "ines", reason: layout.error.detail };
     },
     whenClaimed("n64-rom", n64RomRecognition),
+    whenClaimed("psx-exe", psxExeRecognition),
     when("zip", hasZipSignature),
     when("godot-pck", hasGodotPckHeader),
     when("unityfs", hasUnityFsHeader),
