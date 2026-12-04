@@ -299,6 +299,7 @@ import { nativeLoadImageSummaryViewResultSchema } from "./summarySchemas/nativeL
 import { nativeObservationSummaryViewResultSchemas } from "./summarySchemas/nativeObservationSummarySchemas.js";
 import { nativeProcedureReferencesSummaryViewResultSchema } from "./summarySchemas/nativeProcedureReferencesSummarySchema.js";
 import { nativeValueTraceSummaryViewResultSchema } from "./summarySchemas/nativeValueTraceSummarySchema.js";
+import { sqliteDatabaseSummaryViewResultSchema } from "./summarySchemas/sqliteDatabaseSummarySchema.js";
 import { debPackageSummaryViewResultSchema } from "./summarySchemas/debPackageSummarySchema.js";
 import { peImportsSummaryViewResultSchema } from "./summarySchemas/peImportsSummarySchema.js";
 import { peResourcesSummaryViewResultSchema } from "./summarySchemas/peResourcesSummarySchema.js";
@@ -376,6 +377,7 @@ export {
   byteEntropySummaryViewResultSchema,
   dartAotSummaryViewResultSchema,
   debPackageSummaryViewResultSchema,
+  sqliteDatabaseSummaryViewResultSchema,
   desktopApplicationSummaryViewResultSchema,
   devicetreeSummaryViewResultSchema,
   espNvsSummaryViewResultSchema,
@@ -459,6 +461,7 @@ const viewResultBase = {
     "trace_web_source_location",
     "inspect_python_pyc",
     "inspect_deb_package",
+    "inspect_sqlite_database",
     "inspect_nuget_nupkg",
     "inspect_vsix_package",
     "inspect_oci_image_layout",
@@ -856,6 +859,7 @@ export const analysisViewResultSchema = z.discriminatedUnion("kind", [
     uefiExtractionSummaryViewResultSchema,
     pythonPycSummaryViewResultSchema,
     debPackageSummaryViewResultSchema,
+    sqliteDatabaseSummaryViewResultSchema,
     nativeExportsSummaryViewResultSchema,
     peImportsSummaryViewResultSchema,
     peResourcesSummaryViewResultSchema,
